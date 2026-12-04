@@ -44,6 +44,10 @@ def create_app() -> FastAPI:
 
     app.include_router(meta.router)
 
+    from app.api import exports
+
+    app.include_router(exports.router)
+
     return app
 
 
