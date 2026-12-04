@@ -1,0 +1,41 @@
+from fastapi.testclient import TestClient
+
+from tests.factories import DRAFT_PAYLOAD, create_draft
+
+
+def test_create_draft_returns_intake_status(client: TestClient) -> None:
+    body = create_draft(client)
+
+    assert body["id"]
+    assert body["status"] == "intake"
+    assert body["must_haves"] == ["Python", "PostgreSQL", "REST APIs"]
+
+
+def test_create_draft_rejects_short_title(client: TestClient) -> None:
+    response = client.post("/api/drafts", json={**DRAFT_PAYLOAD, "title": "QA"})
+
+    assert response.status_code == 422
+
+
+def test_list_and_get_draft(client: TestClient) -> None:
+    created = create_draft(client)
+
+    listed = client.get("/api/drafts").json()
+    fetched = client.get(f"/api/drafts/{created['id']}")
+
+    assert [d["id"] for d in listed] == [created["id"]]
+    assert fetched.status_code == 200
+    assert fetched.json()["title"] == created["title"]
+
+
+def test_get_missing_draft_returns_404(client: TestClient) -> None:
+    assert client.get("/api/drafts/does-not-exist").status_code == 404
+
+
+def test_patch_updates_intake_fields(client: TestClient) -> None:
+    created = create_draft(client)
+
+    response = client.patch(f"/api/drafts/{created['id']}", json={"location": "Berlin"})
+
+    assert response.status_code == 200
+    assert response.json()["location"] == "Berlin"

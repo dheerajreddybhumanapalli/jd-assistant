@@ -1,0 +1,20 @@
+name: Feature
+description: A user-visible capability
+labels: ["feature"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One paragraph, user-facing outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] ...
+        - [ ] tests cover ...
+    validations:
+      required: true

@@ -1,0 +1,35 @@
+[project]
+name = "jd-assistant-backend"
+version = "0.1.0"
+description = "Draft, level and publish job descriptions"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlmodel>=0.0.22",
+    "pydantic-settings>=2.6",
+    "openai>=1.55",
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+# B008: Depends() in argument defaults is idiomatic FastAPI; E501 is delegated to `ruff format`.
+ignore = ["B008", "E501"]

@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
+*.egg-info/
 *.db
 *.sqlite3
 
@@ -19,3 +20,6 @@ test-results/
 
 # os
 .DS_Store
+
+# hermes profile (user-local; never version-controlled)
+.hermes/
