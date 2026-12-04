@@ -1,0 +1,189 @@
+{
+  "version": "2026.12",
+  "families": [
+    {
+      "key": "engineering",
+      "label": "Engineering",
+      "levels": [
+        {
+          "key": "L2",
+          "label": "L2 — Software Engineer",
+          "scope": "Delivers well-scoped tasks within an existing service; pairs with a mentor on ambiguous work.",
+          "expectations": [
+            "Writes correct, reviewed code with tests for the paths they change.",
+            "Owns small features end to end with guidance on design.",
+            "Debugs their own service with the runbook and escalates early."
+          ]
+        },
+        {
+          "key": "L3",
+          "label": "L3 — Senior Software Engineer",
+          "scope": "Owns a service or a clear subsystem, including its on-call, reliability and roadmap.",
+          "expectations": [
+            "Breaks ambiguous problems into sequenced deliverables without supervision.",
+            "Raises the review bar of the team through design feedback and mentoring.",
+            "Makes trade-offs explicit and documents them for the team."
+          ]
+        },
+        {
+          "key": "L4",
+          "label": "L4 — Staff Software Engineer",
+          "scope": "Owns a domain spanning multiple services and influences roadmaps beyond their team.",
+          "expectations": [
+            "Sets technical direction for a domain and gets other teams to adopt it.",
+            "Delivers multi-quarter outcomes with measurable reliability or cost impact.",
+            "Grows senior engineers through structured coaching."
+          ]
+        },
+        {
+          "key": "L5",
+          "label": "L5 — Principal Software Engineer",
+          "scope": "Owns an org-level technical strategy; accountable for architectural coherence across domains.",
+          "expectations": [
+            "Defines multi-year architecture and the migration path to it.",
+            "Resolves org-level trade-offs between product, cost and reliability.",
+            "Is a recognised technical voice inside and outside the company."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "label": "Product",
+      "levels": [
+        {
+          "key": "L2",
+          "label": "L2 — Product Manager",
+          "scope": "Owns a feature area with a clear problem statement supplied by others.",
+          "expectations": [
+            "Writes clear specs and acceptance criteria for scoped features.",
+            "Runs delivery with engineering and design on a single team.",
+            "Uses existing metrics to report on shipped work."
+          ]
+        },
+        {
+          "key": "L3",
+          "label": "L3 — Senior Product Manager",
+          "scope": "Owns a product surface and its outcomes, including discovery and prioritisation.",
+          "expectations": [
+            "Frames problems with customer evidence and defines success metrics.",
+            "Sequences a roadmap across two or more teams.",
+            "Says no to work that does not move the metric, and explains why."
+          ]
+        },
+        {
+          "key": "L4",
+          "label": "L4 — Staff Product Manager",
+          "scope": "Owns a portfolio of related surfaces with a multi-quarter strategy.",
+          "expectations": [
+            "Sets strategy that other product managers build on.",
+            "Drives cross-functional alignment on trade-offs and funding.",
+            "Coaches product managers on discovery and written communication."
+          ]
+        },
+        {
+          "key": "L5",
+          "label": "L5 — Principal Product Manager",
+          "scope": "Owns an org-level product bet with company-level impact.",
+          "expectations": [
+            "Defines the multi-year product thesis and the evidence behind it.",
+            "Shapes org structure and investment in partnership with leadership.",
+            "Is the external voice of the product line."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "design",
+      "label": "Design",
+      "levels": [
+        {
+          "key": "L2",
+          "label": "L2 — Product Designer",
+          "scope": "Owns well-defined flows within an existing design system.",
+          "expectations": [
+            "Produces flows, states and specs that engineers can build from.",
+            "Applies the design system consistently and flags gaps.",
+            "Runs usability checks on their own work."
+          ]
+        },
+        {
+          "key": "L3",
+          "label": "L3 — Senior Product Designer",
+          "scope": "Owns an end-to-end product area, from problem framing to shipped experience.",
+          "expectations": [
+            "Frames the problem with research and ties design decisions to outcomes.",
+            "Extends the design system with reusable patterns.",
+            "Facilitates critique and raises the craft bar of the team."
+          ]
+        },
+        {
+          "key": "L4",
+          "label": "L4 — Staff Product Designer",
+          "scope": "Owns the experience strategy for a product line spanning several teams.",
+          "expectations": [
+            "Sets experience principles adopted across product lines.",
+            "Drives multi-team design programmes with measurable outcomes.",
+            "Mentors senior designers and shapes hiring."
+          ]
+        },
+        {
+          "key": "L5",
+          "label": "L5 — Principal Designer",
+          "scope": "Owns org-level experience strategy and design quality standards.",
+          "expectations": [
+            "Defines the design vision for the organisation and its roadmap.",
+            "Influences company strategy through experience evidence.",
+            "Builds the design practice: standards, tooling, career paths."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "label": "Data",
+      "levels": [
+        {
+          "key": "L2",
+          "label": "L2 — Data Analyst",
+          "scope": "Answers scoped questions with existing datasets and dashboards.",
+          "expectations": [
+            "Writes correct SQL against documented tables and validates results.",
+            "Builds and maintains dashboards that others rely on.",
+            "Explains methodology and caveats in writing."
+          ]
+        },
+        {
+          "key": "L3",
+          "label": "L3 — Senior Data Analyst",
+          "scope": "Owns a business domain's metrics and the models behind them.",
+          "expectations": [
+            "Defines canonical metrics and reconciles conflicting definitions.",
+            "Designs experiments and interprets results with confidence intervals.",
+            "Partners with product and engineering to change decisions, not just report."
+          ]
+        },
+        {
+          "key": "L4",
+          "label": "L4 — Staff Data Scientist",
+          "scope": "Owns modelling and measurement strategy for a product line.",
+          "expectations": [
+            "Sets the measurement framework other teams use.",
+            "Delivers models in production with monitoring and ownership.",
+            "Mentors analysts and scientists on method and communication."
+          ]
+        },
+        {
+          "key": "L5",
+          "label": "L5 — Principal Data Scientist",
+          "scope": "Owns org-level data strategy and scientific standards.",
+          "expectations": [
+            "Defines the data roadmap and the platform investments behind it.",
+            "Resolves org-level trade-offs between rigour and speed.",
+            "Represents the data practice externally."
+          ]
+        }
+      ]
+    }
+  ]
+}
