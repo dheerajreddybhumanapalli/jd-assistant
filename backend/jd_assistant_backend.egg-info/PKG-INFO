@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: jd-assistant-backend
+Version: 0.1.0
+Summary: Draft, level and publish job descriptions
+Requires-Python: >=3.12
+Requires-Dist: fastapi>=0.115
+Requires-Dist: uvicorn[standard]>=0.32
+Requires-Dist: sqlmodel>=0.0.22
+Requires-Dist: pydantic-settings>=2.6
+Requires-Dist: openai>=1.55
+Requires-Dist: httpx>=0.27
