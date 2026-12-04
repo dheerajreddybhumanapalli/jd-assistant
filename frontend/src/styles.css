@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f6f6f4;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 24px;
+}
+
+.brand {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e2e2df;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.form {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+}
+
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #1a1a1a;
+  background: #1a1a1a;
+  color: #fff;
+  cursor: pointer;
+  width: fit-content;
+  margin-top: 12px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.muted {
+  color: #666;
+}
+
+.error {
+  color: #b00020;
+  white-space: pre-wrap;
+}
+
+.success {
+  color: #0a6b2d;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0 8px;
+}
+
+.actions a {
+  color: #1a1a1a;
+}
+
+.jd {
+  margin-top: 24px;
+  border-top: 1px solid #e2e2df;
+  padding-top: 16px;
+}
+
+.jd ul {
+  padding-left: 20px;
+}
+
+.level {
+  background: #eef4ff;
+  border: 1px solid #cddcff;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
