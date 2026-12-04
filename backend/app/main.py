@@ -48,6 +48,10 @@ def create_app() -> FastAPI:
 
     app.include_router(exports.router)
 
+    from app.api import postings
+
+    app.include_router(postings.router)
+
     return app
 
 

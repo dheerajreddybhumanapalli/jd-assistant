@@ -28,6 +28,7 @@ class VersionKind(str, Enum):
 
 
 class PostingStatus(str, Enum):
+    PENDING = "pending"
     POSTED = "posted"
     FAILED = "failed"
 
@@ -71,6 +72,6 @@ class Posting(SQLModel, table=True):
     provider: str
     external_id: str | None = None
     payload: dict[str, Any] = Field(sa_column=Column(JSON))
-    status: PostingStatus = PostingStatus.POSTED
+    status: PostingStatus = PostingStatus.PENDING
     error: str | None = None
     created_at: datetime = Field(default_factory=utcnow)
