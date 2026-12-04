@@ -19,3 +19,6 @@ test-results/
 
 # os
 .DS_Store
+
+# hermes profile (user-local; never version-controlled)
+.hermes/
