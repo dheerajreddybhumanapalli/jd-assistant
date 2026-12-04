@@ -40,6 +40,10 @@ def create_app() -> FastAPI:
 
     app.include_router(drafts.router)
 
+    from app.api import meta
+
+    app.include_router(meta.router)
+
     return app
 
 

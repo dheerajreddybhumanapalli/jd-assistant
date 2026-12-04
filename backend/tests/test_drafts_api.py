@@ -74,3 +74,43 @@ def test_generate_draft_returns_502_on_bad_model_output(client_factory) -> None:
 
     assert response.status_code == 502
     assert "schema validation" in response.json()["detail"]
+
+
+def test_level_draft_creates_leveled_version(client: TestClient) -> None:
+    created = create_draft(client)
+    client.post(f"/api/drafts/{created['id']}/draft")
+
+    response = client.post(f"/api/drafts/{created['id']}/level", json={})
+
+    assert response.status_code == 201, response.text
+    assert response.json()["kind"] == "leveled"
+    assert response.json()["content"]["level"] == "L3"
+    assert client.get(f"/api/drafts/{created['id']}").json()["status"] == "leveled"
+
+
+def test_level_without_draft_returns_409(client: TestClient) -> None:
+    created = create_draft(client)
+
+    response = client.post(f"/api/drafts/{created['id']}/level", json={})
+
+    assert response.status_code == 409
+
+
+def test_level_rejects_unknown_family(client: TestClient) -> None:
+    created = create_draft(client)
+    client.post(f"/api/drafts/{created['id']}/draft")
+
+    response = client.post(f"/api/drafts/{created['id']}/level", json={"role_family": "marketing"})
+
+    assert response.status_code == 422
+
+
+def test_levels_endpoint_lists_families(client: TestClient) -> None:
+    body = client.get("/api/levels").json()
+
+    assert [family["key"] for family in body["families"]] == [
+        "engineering",
+        "product",
+        "design",
+        "data",
+    ]
