@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
 
+from app.services.llm import FakeLLMClient
 from tests.factories import DRAFT_PAYLOAD, create_draft
 
 
@@ -39,3 +40,37 @@ def test_patch_updates_intake_fields(client: TestClient) -> None:
 
     assert response.status_code == 200
     assert response.json()["location"] == "Berlin"
+
+
+def test_generate_draft_creates_version_and_moves_status(client: TestClient) -> None:
+    created = create_draft(client)
+
+    response = client.post(f"/api/drafts/{created['id']}/draft")
+
+    assert response.status_code == 201, response.text
+    version = response.json()
+    assert version["kind"] == "draft"
+    assert version["model"] == "fake"
+    assert version["content"]["summary"].startswith("Fake summary")
+    assert client.get(f"/api/drafts/{created['id']}").json()["status"] == "drafted"
+
+
+def test_generate_draft_twice_keeps_both_versions(client: TestClient) -> None:
+    created = create_draft(client)
+
+    client.post(f"/api/drafts/{created['id']}/draft")
+    second = client.post(f"/api/drafts/{created['id']}/draft")
+
+    assert second.status_code == 201
+    versions = client.get(f"/api/drafts/{created['id']}/versions").json()
+    assert len(versions) == 2
+    assert versions[0]["created_at"] >= versions[1]["created_at"]
+
+
+def test_generate_draft_returns_502_on_bad_model_output(client_factory) -> None:
+    with client_factory(FakeLLMClient(draft={"summary": "nope"})) as test_client:
+        created = create_draft(test_client)
+        response = test_client.post(f"/api/drafts/{created['id']}/draft")
+
+    assert response.status_code == 502
+    assert "schema validation" in response.json()["detail"]
