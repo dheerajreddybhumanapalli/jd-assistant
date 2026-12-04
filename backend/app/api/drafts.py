@@ -1,9 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 
+from app.api.deps import get_llm
 from app.db import get_session
-from app.models import DraftStatus, JobDraft, utcnow
-from app.schemas import DraftCreate, DraftRead, DraftUpdate
+from app.models import DraftStatus, DraftVersion, JobDraft, VersionKind, utcnow
+from app.schemas import DraftCreate, DraftRead, DraftUpdate, VersionRead
+from app.services.drafting import PROMPT_VERSION, generate_draft
+from app.services.llm import LLMClient
 
 router = APIRouter(prefix="/api/drafts", tags=["drafts"])
 
@@ -53,3 +56,66 @@ def update_draft(
     session.commit()
     session.refresh(draft)
     return draft
+
+
+def get_latest_version(session: Session, draft_id: str) -> DraftVersion | None:
+    statement = (
+        select(DraftVersion)
+        .where(DraftVersion.draft_id == draft_id)
+        .order_by(DraftVersion.created_at.desc())
+    )
+    return session.exec(statement).first()
+
+
+def save_version(
+    session: Session,
+    draft: JobDraft,
+    kind: VersionKind,
+    content: dict,
+    model: str,
+    prompt_version: str,
+) -> DraftVersion:
+    version = DraftVersion(
+        draft_id=draft.id,
+        kind=kind,
+        content=content,
+        model=model,
+        prompt_version=prompt_version,
+    )
+    session.add(version)
+    draft.updated_at = utcnow()
+    session.add(draft)
+    session.commit()
+    session.refresh(version)
+    return version
+
+
+@router.post("/{draft_id}/draft", response_model=VersionRead, status_code=201)
+def generate_draft_version(
+    draft_id: str,
+    session: Session = Depends(get_session),
+    llm: LLMClient = Depends(get_llm),
+) -> DraftVersion:
+    draft = get_draft_or_404(session, draft_id)
+    if draft.status == DraftStatus.POSTED:
+        raise HTTPException(status_code=409, detail="cannot regenerate a posted draft")
+    content = generate_draft(draft, llm)
+    version = save_version(
+        session, draft, VersionKind.DRAFT, content.model_dump(), llm.model, PROMPT_VERSION
+    )
+    draft.status = DraftStatus.DRAFTED
+    session.add(draft)
+    session.commit()
+    session.refresh(version)
+    return version
+
+
+@router.get("/{draft_id}/versions", response_model=list[VersionRead])
+def list_versions(draft_id: str, session: Session = Depends(get_session)) -> list[DraftVersion]:
+    get_draft_or_404(session, draft_id)
+    statement = (
+        select(DraftVersion)
+        .where(DraftVersion.draft_id == draft_id)
+        .order_by(DraftVersion.created_at.desc())
+    )
+    return list(session.exec(statement).all())
