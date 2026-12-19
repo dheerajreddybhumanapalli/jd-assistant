@@ -107,7 +107,7 @@ backend/app/data/levels.json       role-family rubric (L2–L5)
 backend/tests/                     42 tests, no external services
 frontend/src/        React + TS: pages/, api/client.ts, lib/
 frontend/e2e/        Playwright journey (create → generate → level → post)
-docs/                api.md, sdlc.md, workday-integration.md, REVIEWERS.md
+docs/                api.md, sdlc.md, workday-integration.md, REVIEWERS.md, REBUILD.md
 ```
 
 ## Development
@@ -116,6 +116,9 @@ docs/                api.md, sdlc.md, workday-integration.md, REVIEWERS.md
 cd backend  && uv run pytest && uv run ruff check .
 cd frontend && npm test && npx tsc --noEmit && npm run build
 ```
+
+To reproduce the project from an empty directory, or verify a clone against
+identical file hashes, follow [`docs/REBUILD.md`](docs/REBUILD.md).
 
 Configuration lives in environment variables only — see `backend/.env.example`.
 No keys, tokens or internal hosts are committed. The process is
